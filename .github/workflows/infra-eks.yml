@@ -99,7 +99,7 @@ jobs:
   # TERRAFORM APPLY
   # ============================================================
   terraform-apply:
-    name: Terraform Apply
+    name: Terraform Destroy
     needs: terraform-plan
 
     runs-on: ubuntu-latest
