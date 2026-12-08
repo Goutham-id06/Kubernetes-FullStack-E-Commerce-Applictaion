@@ -98,7 +98,7 @@ jobs:
   # ============================================================
   # TERRAFORM APPLY
   # ============================================================
-  terraform-apply:
+  terraform-destroy:
     name: Terraform Destroy
     needs: terraform-plan
 
@@ -148,10 +148,10 @@ jobs:
           name: terraform-plan
           path: EKS-Terraform
 
-      - name: Terraform Apply
+      - name: Terraform Destroy
         working-directory: ${{ env.TF_WORKING_DIR }}
         run: |
-          terraform apply -auto-approve tfplan
+          terraform destroy -auto-approve tfplan
 
       # ----------------------------------------------------------
       # TERRAFORM OUTPUTS
